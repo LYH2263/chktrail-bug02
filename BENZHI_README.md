@@ -1,11 +1,11 @@
-        # go-chktrail
+本项目为 Go 库/组件（含配套管理页）：哈希链审计轨迹写入与校验，配套 chktraild。
 
-        哈希链审计轨迹库组件 + chktraild 链健康管理页
+# go-chktrail
 
 ## Build / Test
 
-        ```text
-        go build ./...
-        go test ./... -count=1
-        go run ./cmd/chktraild -addr :8245
-        ```
+```text
+go build ./...
+go test ./... -count=1
+go run ./cmd/chktraild -addr :8245
+```
