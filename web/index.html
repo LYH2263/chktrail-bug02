@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>chktrail 链健康台</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>chktrail 校验链轨迹</h1>
+    <p id="health"></p>
+  </header>
+  <section class="panels">
+    <div class="panel">
+      <h2>链节列表</h2>
+      <button id="refresh">刷新</button>
+      <button id="verify">校验链</button>
+      <pre id="entries"></pre>
+    </div>
+    <div class="panel">
+      <h2>分段状态</h2>
+      <pre id="segments"></pre>
+    </div>
+    <div class="panel">
+      <h2>校验报告</h2>
+      <pre id="verifyOut"></pre>
+    </div>
+  </section>
+  <script src="/static/app.js"></script>
+</body>
+</html>
