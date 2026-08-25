@@ -9,15 +9,14 @@ import (
 )
 
 type Trail struct {
-	opts           Options
-	store          *chain.Store
-	segments       *segment.Registry
-	audit          *audit.Logger
-	mu             sync.RWMutex
-	closed         bool
-	appends        int64
-	truncs         int64
-	entryListCache []Entry
+	opts     Options
+	store    *chain.Store
+	segments *segment.Registry
+	audit    *audit.Logger
+	mu       sync.RWMutex
+	closed   bool
+	appends  int64
+	truncs   int64
 }
 
 func New(opts Options) (*Trail, error) {

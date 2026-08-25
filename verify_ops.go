@@ -49,11 +49,18 @@ func (t *Trail) HeadHash() []byte {
 }
 
 func (t *Trail) ListEntries() []Entry {
-	if t.entryListCache != nil {
-		return t.entryListCache
+	if err := t.checkOpen(); err != nil {
+		return nil
 	}
-	t.entryListCache = entriesFromChain(t.store.Snapshot())
-	return t.entryListCache
+	// Return a freshly built, detached slice on every call. The previous
+	// implementation cached the slice and returned the cached backing array
+	// directly, so a caller that mutated an element (e.g. editing a Kind
+	// field in the admin UI) corrupted the cache and later reads/refreshes
+	// served the tampered entries, eventually causing SealSegment root-hash
+	// mismatches. store.Snapshot already deep-copies the byte fields, and
+	// entriesFromChain copies again into the public Entry type, so callers
+	// receive an independent slice they can mutate freely.
+	return entriesFromChain(t.store.Snapshot())
 }
 
 func (t *Trail) FormatVerify(rep VerifyReport) string {
